@@ -4,7 +4,15 @@ Turn a work-session handoff into an Obsidian note that records what changed, whe
 
 ## Use in Codex
 
-Copy this repository's `SKILL.md` into a folder named `session-to-obsidian` under your [user skills directory](https://developers.openai.com/api/reference/cli). In Codex, type `$session-to-obsidian` and paste your handoff. You can also provide the existing note or name the vault to check. The skill returns a draft unless you ask it to file the change.
+1. Download [SKILL.md](SKILL.md) from this repository using GitHub's **Raw** view. Save it as `SKILL.md`.
+2. Put it at `~/.agents/skills/session-to-obsidian/SKILL.md` for use across projects. On Windows, `~` is your user folder, such as `C:\Users\YourName`. For one project, use `.agents/skills/session-to-obsidian/SKILL.md` inside that project's folder. [Codex skill locations](https://developers.openai.com/api/reference/cli#use-the-cli-from-a-coding-agent)
+3. Start a new Codex chat, enter the prompt below, and paste your handoff. For an update, include the existing note or tell Codex where to find it. The skill returns a draft unless you ask it to file the change.
+
+```text
+$session-to-obsidian Turn the handoff below into an Obsidian draft.
+```
+
+You can try the linked example without an Obsidian vault. The skill uses Markdown and requires no scripts or extra packages.
 
 ## Example
 
@@ -22,3 +30,10 @@ The final skill was tested in five fresh Codex CLI runs with the installed instr
 | Reusable lesson | The draft kept the damp-wipe trial conditions and the limit on solvent resistance. |
 | No new durable information | Codex returned a brief explanation and skipped the note. |
 | Conflicting accounts | The draft attributed both reports and kept the test result open pending the video. |
+
+Two additional handoffs were written after the skill was finalized and run in fresh Codex sessions with the installed skill explicitly selected. Both passed the checks below.
+
+| New handoff | Result checked |
+| --- | --- |
+| Library return kiosk pilot | Kept the service contact, attributed the reported pilot results, and left the unattended trial pending. |
+| Dust hood assembly | Extracted the installation order, linked the confirmed equipment note, and kept airflow unverified. |
